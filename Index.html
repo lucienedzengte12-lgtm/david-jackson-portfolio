@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUEM EDZENGTE David Jackson | Web Designer & Infographe</title>
+    <meta name="description" content="Portfolio de David Jackson, Web Designer et Infographe Camerounais - Culture Ewondo & Créativité Moderne">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js pour animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Three.js pour effets 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ewondo-green': '#2D5016',
+                        'ewondo-gold': '#D4AF37',
+                        'ewondo-red': '#8B0000',
+                        'demon-slayer': '#FF6B35',
+                        'blue-lock': '#00D9FF',
+                        'cameroon-green': '#007A5E',
+                        'cameroon-red': '#CE1126',
+                        'cameroon-yellow': '#FCD116'
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'japanese': ['Noto Sans JP', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slash': 'slash 0.5s ease-out forwards',
+                        'breathing': 'breathing 4s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            'from': { boxShadow: '0 0 10px #D4AF37' },
+                            'to': { boxShadow: '0 0 20px #D4AF37, 0 0 30px #FF6B35' }
+                        },
+                        slash: {
+                            '0%': { width: '0%', opacity: '0' },
+                            '100%': { width: '100%', opacity: '1' }
+                        },
+                        breathing: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés avancés */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #007A5E 0%, #CE1126 50%, #FCD116 100%);
+            --demon-slayer-gradient: linear-gradient(45deg, #FF6B35, #D4AF37);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Effet de respiration comme Tanjiro */
+        .breathing-pattern {
+            background: radial-gradient(circle at center, rgba(255,107,53,0.1) 0%, transparent 70%);
+            animation: breathing 4s ease-in-out infinite;
+        }
+
+        /* Style Blue Lock pour les jauges */
+        .blue-lock-gauge {
+            position: relative;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid #00D9FF;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,217,255,0.3);
+        }
+
+        .blue-lock-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00D9FF 0%, #0099CC 100%);
+            position: relative;
+            transition: width 2s ease-out;
+        }
+
+        .blue-lock-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Motifs Ewondo traditionnels */
+        .ewondo-pattern {
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212,175,55,0.1) 10px, rgba(212,175,55,0.1) 20px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0,122,94,0.1) 10px, rgba(0,122,94,0.1) 20px);
+        }
+
+        /* Effet de katana */
+        .katana-slash {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fff, #FF6B35, transparent);
+            box-shadow: 0 0 10px #FF6B35;
+            transform-origin: left;
+            animation: slash 0.8s ease-out forwards;
+        }
+
+        /* Particles background */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Style pour la grille tarifaire */
+        .price-card {
+            background: linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid rgba(212,175,55,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: #D4AF37;
+            box-shadow: 0 20px 40px rgba(212,175,55,0.2);
+        }
+
+        /* Effet de texte néon */
+        .neon-text {
+            text-shadow: 
+                0 0 10px rgba(0,217,255,0.8),
+                0 0 20px rgba(0,217,255,0.5),
+                0 0 30px rgba(0,217,255,0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            margin: 5% auto;
+            padding: 30px;
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+            }
+        }
+
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #007A5E, #CE1126);
+            border-radius: 5px;
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+
+        .loader-circle {
+            width: 80px;
+            height: 80px;
+            border: 4px solid transparent;
+            border-top-color: #FF6B35;
+            border-right-color: #00D9FF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="text-center">
+            <div class="loader-circle mx-auto mb-4"></div>
+            <p class="text-ewondo-gold font-cinzel text-xl">Chargement de l'Esprit du Guerrier...</p>
+        </div>
+    </div>
+
+    <!-- Canvas pour particules -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-ewondo-gold/30 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cameroon-green via-cameroon-yellow to-cameroon-red flex items-center justify-center">
+                        <span class="font-cinzel font-bold text-black text-lg">D</span>
+                    </div>
+                    <span class="font-cinzel text-xl font-bold text-ewondo-gold">David Jackson</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="nav-link text-white hover:text-ewondo-gold transition-colors font-semibold">Accueil</a>
+                    <a href="#philosophie" class="nav-link text-white hover:text-ewondo-gold transition-colors font-semibold">Philosophie</a>
+                    <a href="#competences" class="nav-link text-white hover:text-ewondo-gold transition-colors font-semibold">Compétences</a>
+                    <a href="#portfolio" class="nav-link text-white hover:text-ewondo-gold transition-colors font-semibold">Portfolio</a>
+                    <a href="#tarifs" class="nav-link text-white hover:text-ewondo-gold transition-colors font-semibold">Tarifs</a>
+                    <a href="#contact" class="nav-link text-white hover:text-ewondo-gold transition-colors font-semibold">Contact</a>
+                </div>
+
+                <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-ewondo-gold/30">
+            <div class="flex flex-col p-6 space-y-4">
+                <a href="#accueil" class="text-white hover:text-ewondo-gold">Accueil</a>
+                <a href="#philosophie" class="text-white hover:text-ewondo-gold">Philosophie</a>
+                <a href="#competences" class="text-white hover:text-ewondo-gold">Compétences</a>
+                <a href="#portfolio" class="text-white hover:text-ewondo-gold">Portfolio</a>
+                <a href="#tarifs" class="text-white hover:text-ewondo-gold">Tarifs</a>
+                <a href="#contact" class="text-white hover:text-ewondo-gold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Hero -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="breathing-pattern absolute inset-0"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left space-y-6" id="hero-text">
+                    <div class="inline-block px-4 py-2 rounded-full border border-ewondo-gold/50 bg-ewondo-gold/10 mb-4">
+                        <span class="text-ewondo-gold font-semibold text-sm tracking-wider">🇨🇲 CAMEROUN - YAOUNDÉ - EKOUNOU</span>
+                    </div>
+                    
+                    <h1 class="hero-title font-cinzel text-5xl md:text-7xl font-bold leading-tight">
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-ewondo-gold via-white to-ewondo-gold">ABOUEM</span>
+                        <span class="block text-white">EDZENGTE</span>
+                        <span class="block text-3xl md:text-4xl mt-2 text-demon-slayer">David Jackson</span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-gray-300 font-light max-w-lg mx-auto md:mx-0">
+                        Web Designer & Infographe<br>
+                        <span class="text-blue-lock font-semibold">Style Ewondo × Esthétique Anime</span>
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
+                        <a href="#portfolio" class="px-8 py-4 bg-gradient-to-r from-demon-slayer to-ewondo-gold text-black font-bold rounded-full hover:scale-105 transition-transform shadow-lg shadow-orange-500/30">
+                            <i class="fas fa-fire mr-2"></i>Voir mes œuvres
+                        </a>
+                        <a href="#contact" class="px-8 py-4 border-2 border-blue-lock text-blue-lock font-bold rounded-full hover:bg-blue-lock hover:text-black transition-all">
+                            <i class="fas fa-envelope mr-2"></i>Me contacter
+                        </a>
+                    </div>
+
+                    <!-- Stats rapides -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-700 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-ewondo-gold counter" data-target="25">0</div>
+                            <div class="text-sm text-gray-400">Ans</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-demon-slayer counter" data-target="50">0</div>
+                            <div class="text-sm text-gray-400">Projets</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-lock counter" data-target="100">0</div>
+                            <div class="text-sm text-gray-400">% Passion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative" id="hero-image">
+                    <div class="relative w-full max-w-md mx-auto">
+                        <!-- Cercle décoratif Ewondo -->
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-cameroon-green via-cameroon-yellow to-cameroon-red opacity-20 blur-2xl animate-pulse"></div>
+                        
+                        <!-- Image de profil (à remplacer par ta photo) -->
+                        <div class="relative rounded-2xl overflow-hidden border-4 border-ewondo-gold/30 shadow-2xl transform hover:scale-105 transition-transform duration-500">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop" 
+                                 alt="David Jackson - Web Designer" 
+                                 class="w-full h-auto object-cover"
+                                 id="profile-img">
+                            
+                            <!-- Overlay avec effet de katana -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            
+                            <!-- Badge Demon Slayer -->
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="bg-black/60 backdrop-blur-sm rounded-lg p-3 border border-demon-slayer/50">
+                                    <p class="text-demon-slayer font-japanese text-sm mb-1">全集中 (Total Concentration)</p>
+                                    <p class="text-white text-xs">"Je ne reculerai jamais" - Tanjiro</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Éléments flottants -->
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-blue-lock/20 rounded-full blur-xl animate-float"></div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-demon-slayer/20 rounded-full blur-xl animate-float" style="animation-delay: 2s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-ewondo-gold text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Section Philosophie (Tanjiro) -->
+    <section id="philosophie" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 ewondo-pattern opacity-30"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-demon-slayer to-ewondo-gold">
+                    Ma Voie du Guerrier
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Inspiré par Tanjiro Kamado de Demon Slayer</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Carte 1 -->
+                <div class="bg-gradient-to-br from-gray-900 to-black p-8 rounded-2xl border border-demon-slayer/30 hover:border-demon-slayer transition-all duration-300 group">
+                    <div class="w-16 h-16 rounded-full bg-demon-slayer/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-heart text-3xl text-demon-slayer"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold mb-4 text-white">La Persévérance</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        "Peu importe combien de fois je tombe, je me relèverai toujours." 
+                        Comme Tanjiro face aux démons, je fais face à chaque défi de design avec une détermination inébranlable.
+                    </p>
+                    <div class="mt-4 text-demon-slayer font-japanese text-sm">頑張れ (Ganbare)</div>
+                </div>
+
+                <!-- Carte 2 -->
+                <div class="bg-gradient-to-br from-gray-900 to-black p-8 rounded-2xl border border-ewondo-gold/30 hover:border-ewondo-gold transition-all duration-300 group">
+                    <div class="w-16 h-16 rounded-full bg-ewondo-gold/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-users text-3xl text-ewondo-gold"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold mb-4 text-white">La Protection</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        La culture Ewondo nous enseigne la valeur de la communauté. 
+                        Je protège la vision de mes clients comme Tanjiro protège Nezuko.
+                    </p>
+                    <div class="mt-4 text-ewondo-gold font-semibold text-sm">Essingan (Fraternité)</div>
+                </div>
+
+                <!-- Carte 3 -->
+                <div class="bg-gradient-to-br from-gray-900 to-black p-8 rounded-2xl border border-blue-lock/30 hover:border-blue-lock transition-all duration-300 group">
+                    <div class="w-16 h-16 rounded-full bg-blue-lock/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-fire-alt text-3xl text-blue-lock"></i>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-bold mb-4 text-white">La Respiration</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        "La Respiration de l'Eau" - Chaque projet est une danse fluide entre créativité et technique, 
+                        trouvant la beauté dans chaque ligne de code.
+                    </p>
+                    <div class="mt-4 text-blue-lock font-japanese text-sm">全集中・水の呼吸</div>
+                </div>
+            </div>
+
+            <!-- Citation inspirante -->
+            <div class="mt-16 text-center p-8 bg-gradient-to-r from-demon-slayer/10 via-ewondo-gold/10 to-blue-lock/10 rounded-3xl border border-white/10">
+                <i class="fas fa-quote-left text-4xl text-ewondo-gold/50 mb-4"></i>
+                <p class="text-2xl md:text-3xl font-cinzel italic text-white mb-4">
+                    "Je ne suis pas quelqu'un de spécial. Je ne suis qu'un homme déterminé à devenir meilleur chaque jour."
+                </p>
+                <p class="text-demon-slayer font-semibold">- Tanjiro Kamado</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences (Style Blue Lock) -->
+    <section id="competences" class="py-20 bg-black relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold mb-4 text-blue-lock neon-text">
+                    NIVEAUX D'ÉGOÏSME CRÉATIF
+                </h2>
+                <p class="text-gray-400">Système de notation inspiré de Blue Lock - La quête du meilleur attaquant</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- Colonne gauche -->
+                <div class="space-y-8">
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fab fa-html5 text-orange-500 mr-2"></i> HTML5/CSS3
+                            </span>
+                            <span class="text-blue-lock font-bold">95%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fab fa-js text-yellow-400 mr-2"></i> JavaScript
+                            </span>
+                            <span class="text-blue-lock font-bold">88%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fab fa-php text-purple-400 mr-2"></i> PHP/MySQL
+                            </span>
+                            <span class="text-blue-lock font-bold">82%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="82%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fab fa-figma text-pink-400 mr-2"></i> UI/UX Design
+                            </span>
+                            <span class="text-blue-lock font-bold">90%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite -->
+                <div class="space-y-8">
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fas fa-palette text-blue-400 mr-2"></i> Infographie
+                            </span>
+                            <span class="text-blue-lock font-bold">93%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="93%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fab fa-react text-cyan-400 mr-2"></i> React/Vue
+                            </span>
+                            <span class="text-blue-lock font-bold">75%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fas fa-database text-green-400 mr-2"></i> Base de données
+                            </span>
+                            <span class="text-blue-lock font-bold">85%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white flex items-center">
+                                <i class="fas fa-mobile-alt text-purple-400 mr-2"></i> Responsive Design
+                            </span>
+                            <span class="text-blue-lock font-bold">96%</span>
+                        </div>
+                        <div class="blue-lock-gauge h-4 bg-gray-800 rounded-full">
+                            <div class="blue-lock-fill rounded-full" style="width: 0%" data-width="96%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Blue Lock -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-blue-900/30 to-black p-6 rounded-xl border border-blue-lock/30 text-center">
+                    <div class="text-4xl font-bold text-blue-lock mb-2">S</div>
+                    <div class="text-sm text-gray-400">Créativité</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-900/30 to-black p-6 rounded-xl border border-blue-lock/30 text-center">
+                    <div class="text-4xl font-bold text-blue-lock mb-2">A</div>
+                    <div class="text-sm text-gray-400">Technique</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-900/30 to-black p-6 rounded-xl border border-blue-lock/30 text-center">
+                    <div class="text-4xl font-bold text-blue-lock mb-2">S</div>
+                    <div class="text-sm text-gray-400">Vitesse</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-900/30 to-black p-6 rounded-xl border border-blue-lock/30 text-center">
+                    <div class="text-4xl font-bold text-blue-lock mb-2">A</div>
+                    <div class="text-sm text-gray-400">Adaptation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Portfolio -->
+    <section id="portfolio" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold mb-4 text-ewondo-gold">
+                    Galerie d'Œuvres
+                </h2>
+                <p class="text-gray-400">Web Design & Infographie - Fusion Culturelle</p>
+            </div>
+
+            <!-- Filtres -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-ewondo-gold bg-ewondo-gold text-black font-semibold transition-all" data-filter="all">
+                    Tous
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-ewondo-gold text-ewondo-gold hover:bg-ewondo-gold hover:text-black font-semibold transition-all" data-filter="web">
+                    Web Design
+                </button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-ewondo-gold text-ewondo-gold hover:bg-ewondo-gold hover:text-black font-semibold transition-all" data-filter="infographie">
+                    Infographie
+                </button>
+            </div>
+
+            <!-- Grille de projets -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                <!-- Projet 1 -->
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl cursor-pointer" data-category="web" onclick="openProjectModal(1)">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Projet Web" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-xl font-bold text-ewondo-gold">Site E-commerce Traditionnel</h3>
+                        <p class="text-gray-300 text-sm">Boutique en ligne art Ewondo</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="px-2 py-1 bg-demon-slayer/20 text-demon-slayer text-xs rounded">HTML/CSS</span>
+                            <span class="px-2 py-1 bg-blue-lock/20 text-blue-lock text-xs rounded">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 2 -->
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl cursor-pointer" data-category="infographie" onclick="openProjectModal(2)">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=400&fit=crop" alt="Affiche" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-xl font-bold text-ewondo-gold">Affiche Culturelle</h3>
+                        <p class="text-gray-300 text-sm">Festival Ekouno 2024</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs rounded">Photoshop</span>
+                            <span class="px-2 py-1 bg-pink-500/20 text-pink-400 text-xs rounded">Illustrator</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 3 -->
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl cursor-pointer" data-category="web" onclick="openProjectModal(3)">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Dashboard" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-xl font-bold text-ewondo-gold">Dashboard Analytics</h3>
+                        <p class="text-gray-300 text-sm">Système de gestion moderne</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded">PHP</span>
+                            <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 4 -->
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl cursor-pointer" data-category="infographie" onclick="openProjectModal(4)">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop" alt="Branding" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-xl font-bold text-ewondo-gold">Identité Visuelle</h3>
+                        <p class="text-gray-300 text-sm">Restaurant Traditionnel</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded">Branding</span>
+                            <span class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs rounded">Print</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 5 -->
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl cursor-pointer" data-category="web" onclick="openProjectModal(5)">
+                    <img src="https://images.unsplash.com/photo-1517292987719-0369a794ec0f?w=600&h=400&fit=crop" alt="App Mobile" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-xl font-bold text-ewondo-gold">Application Mobile</h3>
+                        <p class="text-gray-300 text-sm">Réservation événements</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded">React</span>
+                            <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded">API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 6 -->
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl cursor-pointer" data-category="infographie" onclick="openProjectModal(6)">
+                    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop" alt="Motion" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h3 class="font-cinzel text-xl font-bold text-ewondo-gold">Motion Design</h3>
+                        <p class="text-gray-300 text-sm">Animation promotionnelle</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs rounded">After Effects</span>
+                            <span class="px-2 py-1 bg-red-500/20 text-red-400 text-xs rounded">Premiere</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Tarifs Interactive -->
+    <section id="tarifs" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl md:text-5xl font-bold mb-4 text-white">
+                    Grille Tarifaire
+                </h2>
+                <p class="text-gray-400">Services de Web Design & Infographie</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                <!-- Service 1 -->
+                <div class="price-card rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-demon-slayer/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-laptop-code text-3xl text-demon-slayer"></i>
+                            <span class="text-2xl font-bold text-ewondo-gold">15.000 FCFA</span>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold mb-2">Landing Page Simple</h3>
+                        <p class="text-gray-400 text-sm mb-4">Page unique responsive, formulaire de contact</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex space-x-3">
+                                <button onclick="likeService(this)" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart"></i> <span class="text-xs">12</span>
+                                </button>
+                                <button onclick="openCommentModal('Landing Page Simple')" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="far fa-comment"></i> <span class="text-xs">5</span>
+                                </button>
+                            </div>
+                            <button onclick="shareService('Landing Page Simple', 15000)" class="text-gray-400 hover:text-green-400 transition-colors">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="price-card rounded-2xl p-6 relative overflow-hidden group border-blue-lock/50">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-lock/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-shopping-cart text-3xl text-blue-lock"></i>
+                            <span class="text-2xl font-bold text-ewondo-gold">50.000 FCFA</span>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold mb-2">Site E-commerce Basique</h3>
+                        <p class="text-gray-400 text-sm mb-4">5-10 produits, panier, paiement mobile</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex space-x-3">
+                                <button onclick="likeService(this)" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart"></i> <span class="text-xs">28</span>
+                                </button>
+                                <button onclick="openCommentModal('Site E-commerce Basique')" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="far fa-comment"></i> <span class="text-xs">14</span>
+                                </button>
+                            </div>
+                            <button onclick="shareService('Site E-commerce Basique', 50000)" class="text-gray-400 hover:text-green-400 transition-colors">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="price-card rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-paint-brush text-3xl text-purple-400"></i>
+                            <span class="text-2xl font-bold text-ewondo-gold">10.000 FCFA</span>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold mb-2">Logo Design</h3>
+                        <p class="text-gray-400 text-sm mb-4">3 propositions, fichiers sources inclus</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex space-x-3">
+                                <button onclick="likeService(this)" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart"></i> <span class="text-xs">45</span>
+                                </button>
+                                <button onclick="openCommentModal('Logo Design')" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="far fa-comment"></i> <span class="text-xs">22</span>
+                                </button>
+                            </div>
+                            <button onclick="shareService('Logo Design', 10000)" class="text-gray-400 hover:text-green-400 transition-colors">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="price-card rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-id-card text-3xl text-green-400"></i>
+                            <span class="text-2xl font-bold text-ewondo-gold">25.000 FCFA</span>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold mb-2">Charte Graphique</h3>
+                        <p class="text-gray-400 text-sm mb-4">Logo, couleurs, typographie, mockups</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex space-x-3">
+                                <button onclick="likeService(this)" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart"></i> <span class="text-xs">18</span>
+                                </button>
+                                <button onclick="openCommentModal('Charte Graphique')" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="far fa-comment"></i> <span class="text-xs">8</span>
+                                </button>
+                            </div>
+                            <button onclick="shareService('Charte Graphique', 25000)" class="text-gray-400 hover:text-green-400 transition-colors">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="price-card rounded-2xl p-6 relative overflow-hidden group border-ewondo-gold">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-ewondo-gold/20 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                    <div class="absolute -top-1 -right-1 bg-ewondo-gold text-black text-xs font-bold px-3 py-1 rounded-bl-lg">POPULAIRE</div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-globe text-3xl text-ewondo-gold"></i>
+                            <span class="text-2xl font-bold text-ewondo-gold">100.000 FCFA</span>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold mb-2">Site Web Complet</h3>
+                        <p class="text-gray-400 text-sm mb-4">5-7 pages, blog, SEO, responsive</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex space-x-3">
+                                <button onclick="likeService(this)" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart"></i> <span class="text-xs">67</span>
+                                </button>
+                                <button onclick="openCommentModal('Site Web Complet')" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="far fa-comment"></i> <span class="text-xs">31</span>
+                                </button>
+                            </div>
+                            <button onclick="shareService('Site Web Complet', 100000)" class="text-gray-400 hover:text-green-400 transition-colors">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="price-card rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <i class="fas fa-bullhorn text-3xl text-pink-400"></i>
+                            <span class="text-2xl font-bold text-ewondo-gold">30.000 FCFA</span>
+                        </div>
+                        <h3 class="font-cinzel text-xl font-bold mb-2">Pack Réseaux Sociaux</h3>
+                        <p class="text-gray-400 text-sm mb-4">20 posts, bannières, stories</p>
+                        
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-700">
+                            <div class="flex space-x-3">
+                                <button onclick="likeService(this)" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart"></i> <span class="text-xs">33</span>
+                                </button>
+                                <button onclick="openCommentModal('Pack Réseaux Sociaux')" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="far fa-comment"></i> <span class="text-xs">15</span>
+                                </button>
+                            </div>
+                            <button onclick="shareService('Pack Réseaux Sociaux', 30000)" class="text-gray-400 hover:text-green-400 transition-colors">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Premium -->
+                <div class="price-card rounded-2xl p-6 relative overflow-hidden group md:col-span-2 lg:col-span-3 bg-gradient-to-r from-cameroon-green/20 via-cameroon-yellow/20 to-cameroon-red/20 border-2 border-ewondo-gold">
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-4 md:mb-0">
+                            <h3 class="font-cinzel text-2xl font-bold mb-2 text-white">Projet Sur Mesure</h3>
+                            <p class="text-gray-300">Application web complexe, système de gestion, plateforme e-commerce avancée</p>
+                        </div>
+                        <div class="text-center md:text-right">
+                            <span class="text-3xl font-bold text-ewondo-gold block">200.000 - 300.000 FCFA</span>
+                            <button onclick="openDevisModal()" class="mt-2 px-6 py-2 bg-ewondo-gold text-black font-bold rounded-full hover:bg-white transition-colors">
+                                Demander un devis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Partenariats -->
+    <section class="py-20 bg-black relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-cameroon-green/10 via-transparent to-cameroon-red/10"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="font-cinzel text-3xl md:text-4xl font-bold mb-6 text-white">
+                    <i class="fas fa-handshake text-ewondo-gold mr-3"></i>
+                    Ouvert aux Partenariats
+                </h2>
+                <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                    Je suis disponible pour collaborer avec des agences de communication, des entreprises tech, 
+                    et des créateurs de contenu. Ensemble, nous pouvons créer des expériences digitales exceptionnelles 
+                    qui fusionnent tradition africaine et innovation moderne.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <div class="flex items-center space-x-2 text-ewondo-gold">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Agences Web</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-ewondo-gold">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Startups</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-ewondo-gold">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Entreprises</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-ewondo-gold">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Freelances</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="font-cinzel text-4xl font-bold mb-4 text-white">Contactez-moi</h2>
+                    <p class="text-gray-400">Basé à Ekounou, Yaoundé, Cameroun</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Informations de contact -->
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 p-4 bg-gray-900/50 rounded-xl border border-gray-800 hover:border-ewondo-gold transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-ewondo-gold/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-ewondo-gold text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white mb-1">Localisation</h3>
+                                <p class="text-gray-400">Ekounou, Yaoundé<br>Cameroun</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 bg-gray-900/50 rounded-xl border border-gray-800 hover:border-demon-slayer transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-demon-slayer/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-demon-slayer text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white mb-1">Email</h3>
+                                <a href="mailto:davemotion12@gmail.com" class="text-gray-400 hover:text-demon-slayer transition-colors">davemotion12@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 p-4 bg-gray-900/50 rounded-xl border border-gray-800 hover:border-blue-lock transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-blue-lock/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-whatsapp text-blue-lock text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white mb-1">WhatsApp</h3>
+                                <a href="https://wa.me/237680516870" target="_blank" class="text-gray-400 hover:text-blue-lock transition-colors">+237 680 51 68 70</a>
+                            </div>
+                        </div>
+
+                        <!-- Réseaux sociaux -->
+                        <div class="pt-6">
+                            <h3 class="font-bold text-white mb-4">Suivez-moi</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition-colors text-white">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 transition-colors text-white">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-400 transition-colors text-white">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-700 transition-colors text-white">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-purple-600 transition-colors text-white">
+                                    <i class="fab fa-behance"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de contact -->
+                    <form id="contact-form" class="space-y-4" onsubmit="handleContactSubmit(event)">
+                        <div>
+                            <label class="block text-gray-400 mb-2 text-sm">Nom complet</label>
+                            <input type="text" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:border-ewondo-gold focus:outline-none text-white transition-colors" placeholder="Votre nom">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2 text-sm">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:border-ewondo-gold focus:outline-none text-white transition-colors" placeholder="votre@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2 text-sm">Sujet</label>
+                            <select class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:border-ewondo-gold focus:outline-none text-white transition-colors">
+                                <option>Projet Web</option>
+                                <option>Infographie</option>
+                                <option>Partenariat</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 mb-2 text-sm">Message</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:border-ewondo-gold focus:outline-none text-white transition-colors resize-none" placeholder="Décrivez votre projet..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-demon-slayer to-ewondo-gold text-black font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center space-x-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Envoyer le message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="font-cinzel text-2xl font-bold text-ewondo-gold">David Jackson</span>
+                    <p class="text-gray-500 text-sm mt-1">Web Designer & Infographe - Cameroun</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-gray-500 text-sm">&copy; 2024 ABOUEM EDZENGTE David Jackson. Tous droits réservés.</p>
+                    <p class="text-gray-600 text-xs mt-1">Fait avec <i class="fas fa-heart text-demon-slayer"></i> et la détermination de Tanjiro</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+
+    <!-- Modal Commentaire -->
+    <div id="comment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close absolute top-4 right-4 text-gray-400 hover:text-white cursor-pointer text-2xl" onclick="closeCommentModal()">&times;</span>
+            <h3 class="font-cinzel text-2xl font-bold mb-4 text-ewondo-gold">Commentaires</h3>
+            <div id="comments-list" class="space-y-3 mb-4 max-h-60 overflow-y-auto">
+                <!-- Les commentaires seront injectés ici -->
+            </div>
+            <form onsubmit="submitComment(event)" class="mt-4">
+                <textarea id="comment-input" rows="3" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:border-ewondo-gold focus:outline-none" placeholder="Votre commentaire..."></textarea>
+                <button type="submit" class="mt-2 w-full py-2 bg-ewondo-gold text-black font-bold rounded-lg hover:bg-white transition-colors">
+                    Publier
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Projet -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content max-w-4xl">
+            <span class="close absolute top-4 right-4 text-gray-400 hover:text-white cursor-pointer text-2xl" onclick="closeProjectModal()">&times;</span>
+            <div id="project-details">
+                <!-- Contenu injecté dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Devis -->
+    <div id="devis-modal" class="modal">
+        <div class="modal-content">
+            <span class="close absolute top-4 right-4 text-gray-400 hover:text-white cursor-pointer text-2xl" onclick="closeDevisModal()">&times;</span>
+            <h3 class="font-cinzel text-2xl font-bold mb-4 text-ewondo-gold">Demande de Devis</h3>
+            <form onsubmit="submitDevis(event)" class="space-y-4">
+                <input type="text" required placeholder="Votre nom" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:border-ewondo-gold focus:outline-none">
+                <input type="email" required placeholder="Votre email" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:border-ewondo-gold focus:outline-none">
+                <textarea required rows="4" placeholder="Décrivez votre projet en détail..." class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:border-ewondo-gold focus:outline-none"></textarea>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-demon-slayer to-ewondo-gold text-black font-bold rounded-lg">
+                    Envoyer la demande
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-900 border border-ewondo-gold text-white px-6 py-3 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JavaScript Ultra-Complet -->
+    <script>
+        // ==========================================
+        // SYSTÈME DE PARTICULES (Three.js)
+        // ==========================================
+        const initParticles = () => {
+            const canvas = document.getElementById('particles-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            
+            // Création des particules
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+            const posArray = new Float32Array(particlesCount * 3);
+            const colorArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i += 3) {
+                // Positions
+                posArray[i] = (Math.random() - 0.5) * 50;
+                posArray[i+1] = (Math.random() - 0.5) * 50;
+                posArray[i+2] = (Math.random() - 0.5) * 50;
+                
+                // Couleurs (mélange Ewondo + Demon Slayer)
+                const colorChoice = Math.random();
+                if(colorChoice < 0.33) {
+                    // Or Ewondo
+                    colorArray[i] = 0.83;
+                    colorArray[i+1] = 0.69;
+                    colorArray[i+2] = 0.22;
+                } else if(colorChoice < 0.66) {
+                    // Orange Demon Slayer
+                    colorArray[i] = 1;
+                    colorArray[i+1] = 0.42;
+                    colorArray[i+2] = 0.21;
+                } else {
+                    // Cyan Blue Lock
+                    colorArray[i] = 0;
+                    colorArray[i+1] = 0.85;
+                    colorArray[i+2] = 1;
+                }
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.05,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            camera.position.z = 30;
+            
+            // Animation
+            let mouseX = 0;
+            let mouseY = 0;
+            
+            document.addEventListener('mousemove', (event) => {
+                mouseX = event.clientX / window.innerWidth - 0.5;
+                mouseY = event.clientY / window.innerHeight - 0.5;
+            });
+            
+            const animate = () => {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.y += 0.001;
+                particlesMesh.rotation.x += 0.0005;
+                
+                // Interaction souris
+                particlesMesh.rotation.y += mouseX * 0.05;
+                particlesMesh.rotation.x += mouseY * 0.05;
+                
+                renderer.render(scene, camera);
+            };
+            
+            animate();
+            
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // ==========================================
+        // SYSTÈME DE BASE DE DONNÉES SIMULÉ (LocalStorage)
+        // ==========================================
+        const DB = {
+            init() {
+                if(!localStorage.getItem('portfolio_likes')) {
+                    localStorage.setItem('portfolio_likes', JSON.stringify({}));
+                }
+                if(!localStorage.getItem('portfolio_comments')) {
+                    localStorage.setItem('portfolio_comments', JSON.stringify({}));
+                }
+                if(!localStorage.getItem('portfolio_views')) {
+                    localStorage.setItem('portfolio_views', '0');
+                }
+            },
+            
+            getLikes(service) {
+                const likes = JSON.parse(localStorage.getItem('portfolio_likes'));
+                return likes[service] || 0;
+            },
+            
+            addLike(service) {
+                const likes = JSON.parse(localStorage.getItem('portfolio_likes'));
+                likes[service] = (likes[service] || 0) + 1;
+                localStorage.setItem('portfolio_likes', JSON.stringify(likes));
+                return likes[service];
+            },
+            
+            getComments(service) {
+                const comments = JSON.parse(localStorage.getItem('portfolio_comments'));
+                return comments[service] || [];
+            },
+            
+            addComment(service, comment) {
+                const comments = JSON.parse(localStorage.getItem('portfolio_comments'));
+                if(!comments[service]) comments[service] = [];
+                comments[service].push({
+                    text: comment,
+                    date: new Date().toLocaleString(),
+                    id: Date.now()
+                });
+                localStorage.setItem('portfolio_comments', JSON.stringify(comments));
+                return comments[service];
+            },
+            
+            incrementViews() {
+                let views = parseInt(localStorage.getItem('portfolio_views'));
+                views++;
+                localStorage.setItem('portfolio_views', views.toString());
+                return views;
+            }
+        };
+
+        // ==========================================
+        // GESTION DE L'INTERFACE
+        // ==========================================
+        
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    initParticles();
+                    animateCounters();
+                    animateSkills();
+                }, 500);
+            }, 1500);
+            
+            DB.init();
+            DB.incrementViews();
+        });
+
+        // Navigation sticky
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if(currentScroll > 100) {
+                navbar.classList.add('shadow-lg', 'bg-black/95');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-black/80');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Menu mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Animation des compteurs
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if(current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Animation des jauges Blue Lock
+        function animateSkills() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        const fills = entry.target.querySelectorAll('.blue-lock-fill');
+                        fills.forEach(fill => {
+                            const width = fill.getAttribute('data-width');
+                            setTimeout(() => {
+                                fill.style.width = width;
+                            }, 200);
+                        });
+                    }
+                });
+            });
+            
+            const skillsSection = document.getElementById('competences');
+            if(skillsSection) observer.observe(skillsSection);
+        }
+
+        // Filtres portfolio
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-ewondo-gold', 'text-black');
+                    b.classList.add('text-ewondo-gold');
+                });
+                this.classList.add('active', 'bg-ewondo-gold', 'text-black');
+                this.classList.remove('text-ewondo-gold');
+                
+                // Filter items
+                const filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.portfolio-item').forEach(item => {
+                    if(filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // ==========================================
+        // SYSTÈME DE LIKES ET COMMENTAIRES
+        // ==========================================
+        
+        let currentService = '';
+        
+        function likeService(btn) {
+            const service = btn.closest('.price-card').querySelector('h3').textContent;
+            const newCount = DB.addLike(service);
+            const icon = btn.querySelector('i');
+            const span = btn.querySelector('span');
+            
+            icon.classList.remove('far');
+            icon.classList.add('fas', 'text-red-500');
+            span.textContent = newCount;
+            
+            // Animation
+            anime({
+                targets: btn,
+                scale: [1, 1.3, 1],
+                duration: 400,
+                easing: 'easeOutElastic'
+            });
+            
+            showToast(`Vous aimez ${service} ! ❤️`);
+        }
+
+        function openCommentModal(service) {
+            currentService = service;
+            const modal = document.getElementById('comment-modal');
+            const list = document.getElementById('comments-list');
+            
+            // Charger les commentaires
+            const comments = DB.getComments(service);
+            list.innerHTML = comments.length ? comments.map(c => `
+                <div class="bg-gray-800 p-3 rounded-lg">
+                    <p class="text-white text-sm">${c.text}</p>
+                    <p class="text-gray-500 text-xs mt-1">${c.date}</p>
+                </div>
+            `).join('') : '<p class="text-gray-500 text-center">Aucun commentaire encore. Soyez le premier !</p>';
+            
+            modal.style.display = 'block';
+        }
+
+        function closeCommentModal() {
+            document.getElementById('comment-modal').style.display = 'none';
+        }
+
+        function submitComment(e) {
+            e.preventDefault();
+            const input = document.getElementById('comment-input');
+            const text = input.value.trim();
+            
+            if(text) {
+                DB.addComment(currentService, text);
+                input.value = '';
+                openCommentModal(currentService); // Refresh
+                showToast('Commentaire ajouté ! 💬');
+            }
+        }
+
+        // ==========================================
+        // SYSTÈME DE PARTAGE
+        // ==========================================
+        
+        function shareService(service, price) {
+            const text = `Découvrez le service "${service}" par David Jackson (Web Designer) à seulement ${price.toLocaleString()} FCFA ! 🇨🇲✨`;
+            const url = window.location.href;
+            
+            if(navigator.share) {
+                navigator.share({
+                    title: 'David Jackson - Web Designer',
+                    text: text,
+                    url: url
+                });
+            } else {
+                // Fallback copy to clipboard
+                const shareText = `${text}\n${url}`;
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showToast('Lien copié dans le presse-papier ! 📋');
+                });
+            }
+        }
+
+        // ==========================================
+        // MODALS PROJET
+        // ==========================================
+        
+        const projectData = {
+            1: {
+                title: 'Site E-commerce Traditionnel',
+                desc: 'Plateforme de vente en ligne dédiée à l\'artisanat Ewondo et aux produits traditionnels camerounais.',
+                tech: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop'
+            },
+            2: {
+                title: 'Affiche Culturelle Ekouno',
+                desc: 'Design d\'affiche pour le festival culturel annuel d\'Ekounou, célébrant les traditions Ewondo.',
+                tech: ['Photoshop', 'Illustrator', 'InDesign'],
+                image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=600&fit=crop'
+            },
+            3: {
+                title: 'Dashboard Analytics',
+                desc: 'Système de gestion et d\'analyse de données pour une entreprise locale.',
+                tech: ['PHP', 'MySQL', 'Chart.js', 'Bootstrap'],
+                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop'
+            },
+            4: {
+                title: 'Identité Visuelle Restaurant',
+                desc: 'Création complète de l\'identité visuelle pour un restaurant de cuisine traditionnelle.',
+                tech: ['Logo Design', 'Menu', 'Signalétique', 'Réseaux Sociaux'],
+                image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop'
+            },
+            5: {
+                title: 'Application Mobile de Réservation',
+                desc: 'App de réservation pour événements culturels et concerts à Yaoundé.',
+                tech: ['React Native', 'Node.js', 'MongoDB', 'API REST'],
+                image: 'https://images.unsplash.com/photo-1517292987719-0369a794ec0f?w=800&h=600&fit=crop'
+            },
+            6: {
+                title: 'Motion Design Promotionnel',
+                desc: 'Vidéo promotionnelle animée pour le lancement d\'un nouveau produit.',
+                tech: ['After Effects', 'Premiere Pro', 'Cinema 4D'],
+                image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=600&fit=crop'
+            }
+        };
+
+        function openProjectModal(id) {
+            const project = projectData[id];
+            const modal = document.getElementById('project-modal');
+            const details = document.getElementById('project-details');
+            
+            details.innerHTML = `
+                <img src="${project.image}" alt="${project.title}" class="w-full h-64 object-cover rounded-lg mb-6">
+                <h3 class="font-cinzel text-2xl font-bold text-ewondo-gold mb-4">${project.title}</h3>
+                <p class="text-gray-300 mb-6 leading-relaxed">${project.desc}</p>
+                <div class="mb-6">
+                    <h4 class="font-bold text-white mb-3">Technologies utilisées :</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${project.tech.map(t => `<span class="px-3 py-1 bg-gray-800 text-ewondo-gold rounded-full text-sm border border-ewondo-gold/30">${t}</span>`).join('')}
+                    </div>
+                </div>
+                <button onclick="closeProjectModal()" class="w-full py-3 bg-gradient-to-r from-demon-slayer to-ewondo-gold text-black font-bold rounded-lg hover:opacity-90 transition-opacity">
+                    Fermer
+                </button>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').style.display = 'none';
+        }
+
+        // ==========================================
+        // FORMULAIRES
+        // ==========================================
+        
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('Message envoyé ! Je vous réponds sous 24h. 📧');
+            e.target.reset();
+        }
+
+        function openDevisModal() {
+            document.getElementById('devis-modal').style.display = 'block';
+        }
+
+        function closeDevisModal() {
+            document.getElementById('devis-modal').style.display = 'none';
+        }
+
+        function submitDevis(e) {
+            e.preventDefault();
+            showToast('Demande de devis envoyée ! Je vous contacte bientôt. 💼');
+            closeDevisModal();
+            e.target.reset();
+        }
+
+        // ==========================================
+        // UTILITAIRES
+        // ==========================================
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Fermer les modals en cliquant à l'extérieur
+        window.onclick = function(event) {
+            if(event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Fermer menu mobile si ouvert
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Effet de katana au scroll
+        let katanaTriggered = false;
+        window.addEventListener('scroll', () => {
+            if(!katanaTriggered && window.scrollY > 500) {
+                katanaTriggered = true;
+                const slash = document.createElement('div');
+                slash.className = 'katana-slash';
+                slash.style.top = '50%';
+                slash.style.left = '0';
+                slash.style.width = '100%';
+                document.body.appendChild(slash);
+                
+                setTimeout(() => {
+                    slash.remove();
+                }, 1000);
+            }
+        });
+
+        // Animation texte héro avec Anime.js
+        document.addEventListener('DOMContentLoaded', () => {
+            anime({
+                targets: '#hero-text > *',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100, {start: 500}),
+                easing: 'easeOutExpo'
+            });
+            
+            anime({
+                targets: '#hero-image',
+                translateX: [100, 0],
+                opacity: [0, 1],
+                delay: 800,
+                easing: 'easeOutExpo'
+            });
+        });
+    </script>
+</body>
+</html>
